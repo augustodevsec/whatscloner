@@ -54,9 +54,6 @@ monitor_thread: threading.Thread | None = None
 active_session_name: str | None = None
 
 
-# ============================================================
-# TERMINAL E MENU POR SETAS
-# ============================================================
 def clear_screen() -> None:
     os.system("cls" if os.name == "nt" else "clear")
 
@@ -177,9 +174,6 @@ def spinner(label: str, duration: float = 0.8) -> None:
     sys.stdout.flush()
 
 
-# ============================================================
-# CONFIGURACOES E SESSOES
-# ============================================================
 def current_config() -> dict:
     return {
         "source_url": DEFAULT_SOURCE_URL,
@@ -305,10 +299,6 @@ def update_session(config: dict) -> None:
     sessions[name]["updated_at"] = datetime.now().isoformat(timespec="seconds")
     write_sessions(sessions)
 
-
-# ============================================================
-# FLASK: USADO SOMENTE NA CRIACAO/INICIALIZACAO DE NOVA SESSAO
-# ============================================================
 @app.get("/")
 def index():
     return render_template("index.html")
@@ -327,10 +317,6 @@ def qr_image():
 def status():
     return jsonify(monitor.status() if monitor else {"running": False, "image_available": False})
 
-
-# ============================================================
-# CONFIGURACOES DO MENU
-# ============================================================
 def choose_port(config: dict) -> None:
     clear_screen()
     print_banner()
@@ -403,9 +389,6 @@ def manage_sessions() -> None:
                 pause()
 
 
-# ============================================================
-# CLOUDFLARE
-# ============================================================
 def cloudflare_tunnel(port: int):
     executable = shutil.which("cloudflared")
     if not executable:
@@ -435,9 +418,6 @@ def cloudflare_tunnel(port: int):
     raise RuntimeError("Nao foi possivel obter a URL do Cloudflare Tunnel.")
 
 
-# ============================================================
-# EXECUCAO DE SESSAO
-# ============================================================
 def launch(config: dict, *, first_initialization: bool) -> None:
     global monitor, monitor_thread, active_session_name
 
@@ -549,9 +529,6 @@ def launch(config: dict, *, first_initialization: bool) -> None:
         clear_screen()
 
 
-# ============================================================
-# MENU PRINCIPAL: SESSOES ABREM DIRETAMENTE COM ENTER
-# ============================================================
 def main() -> None:
     config = current_config()
     while True:
