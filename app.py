@@ -21,8 +21,8 @@ from core.monitor import QRMonitor
 
 APP_NAME = "WhatsCloner"
 APP_VERSION = "1.0"
-APP_AUTHOR = "augustodev-cyber"
-GITHUB_URL = "https://github.com/augustodev-cyber"
+APP_AUTHOR = "augustodevsec"
+GITHUB_URL = "https://github.com/augustodevsec"
 
 DEFAULT_SOURCE_URL = "https://web.whatsapp.com/"
 DEFAULT_QR_SELECTOR = "auto"
