@@ -95,9 +95,9 @@ O WhatsCloner é um projeto independente, sem vínculo oficial com WhatsApp ou M
 
 ## Desenvolvedor
 
-**AugustoDev-Cyber**
+**AugustoDevSec**
 
-GitHub: https://github.com/augustodev-cyber
+GitHub: https://github.com/augustodevsec
 
 - **Projeto:** WhatsCloner Professional
 - **Versão:** 1.0
